@@ -3,6 +3,7 @@ import { queryDatabricks } from "@/lib/databricks";
 import { getCached, setCache } from "@/lib/api-cache";
 import { cachedJson } from "@/lib/api-response";
 import { aggregateJobsByGroup, type JobInfo } from "@/lib/test-groups";
+import { getMockBuildJobs } from "@/lib/mock-builds";
 
 const TTL = 30_000;
 const CDN_CACHE = { maxAge: 60, staleWhileRevalidate: 3_600 };
@@ -35,6 +36,10 @@ export async function GET(request: NextRequest) {
 
     if (buildIds.length === 0 || groups.length === 0) {
       return cachedJson({ jobsByBuild: {} }, CDN_CACHE);
+    }
+
+    if (process.env.MOCK_BUILDS === "1") {
+      return cachedJson(getMockBuildJobs(buildIds, groups), CDN_CACHE);
     }
 
     const cacheKey = `build-jobs:${buildIds.join(",")}:${groups.join(",")}`;

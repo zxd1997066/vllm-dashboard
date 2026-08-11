@@ -3,6 +3,7 @@ import { queryDatabricks } from "@/lib/databricks";
 import { resolveGroupsToJobConditions } from "@/lib/test-groups";
 import { getCached, setCache } from "@/lib/api-cache";
 import { cachedJson } from "@/lib/api-response";
+import { getMockBuildsPage } from "@/lib/mock-builds";
 
 const PAGE_SIZE = 50;
 const TTL = 30_000;
@@ -50,6 +51,16 @@ export async function GET(request: NextRequest) {
     const page = Math.max(0, parseInt(searchParams.get("page") ?? "0", 10));
     const jobGroups = searchParams.get("jobGroups")?.split(",").filter(Boolean) ?? [];
     const jobNames = searchParams.get("jobNames")?.split(",").filter(Boolean) ?? [];
+
+    if (process.env.MOCK_BUILDS === "1") {
+      const mock = getMockBuildsPage({
+        pipeline,
+        branch,
+        page,
+        pageSize: PAGE_SIZE,
+      });
+      return cachedJson(mock, CDN_CACHE);
+    }
 
     const cacheKey = `builds:${pipeline}:${branch}:${startDate}:${endDate}:${page}:${jobGroups.join(",")}:${jobNames.join(",")}`;
     const cached = getCached(cacheKey);

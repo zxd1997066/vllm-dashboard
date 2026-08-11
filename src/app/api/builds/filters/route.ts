@@ -2,12 +2,17 @@ import { NextResponse } from "next/server";
 import { queryDatabricks } from "@/lib/databricks";
 import { getCached, setCache } from "@/lib/api-cache";
 import { cachedJson } from "@/lib/api-response";
+import { getMockBuildFilters } from "@/lib/mock-builds";
 
 const TTL = 300_000;
 const CDN_CACHE = { maxAge: 300, staleWhileRevalidate: 86_400 };
 
 export async function GET() {
   try {
+    if (process.env.MOCK_BUILDS === "1") {
+      return cachedJson(getMockBuildFilters(), CDN_CACHE);
+    }
+
     const cacheKey = "builds:filters";
     const cached = getCached(cacheKey);
     if (cached) return cachedJson(cached, CDN_CACHE);

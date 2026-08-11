@@ -7,6 +7,7 @@ import {
   isFailedJobState,
   type GroupStatus,
 } from "@/lib/test-groups";
+import { getMockBuildGroups } from "@/lib/mock-builds";
 
 const TTL = 30_000;
 const CDN_CACHE = { maxAge: 60, staleWhileRevalidate: 3_600 };
@@ -41,6 +42,10 @@ export async function GET(request: NextRequest) {
         },
         CDN_CACHE,
       );
+    }
+
+    if (process.env.MOCK_BUILDS === "1") {
+      return cachedJson(getMockBuildGroups(buildIds), CDN_CACHE);
     }
 
     const cacheKey = `build-groups:${buildIds.join(",")}`;
