@@ -32,38 +32,66 @@ type MockJobInfo = {
 
 const MOCK_BUILDS: MockBuild[] = [
   {
-    id: "xpu-build-9001",
-    web_url: "https://buildkite.com/vllm/intel-ci/builds/9001",
-    message: "[XPU][CI] Demo: verify XPU group mapping",
-    commit_sha: "abc1234",
+    id: "xpu-build-9004",
+    web_url: "https://buildkite.com/vllm/intel-ci/builds/9004",
+    message: "[XPU][CI] Demo A: basic + benchmark + quantization",
+    commit_sha: "a1b2c3d",
     pipeline: "intel CI",
     branch: "main",
     state: "failed",
-    created_at: "2026-08-12T08:05:00Z",
-    started_at: "2026-08-12T08:08:00Z",
-    finished_at: "2026-08-12T09:18:00Z",
+    created_at: "2026-08-12T10:05:00Z",
+    started_at: "2026-08-12T10:07:00Z",
+    finished_at: "2026-08-12T11:02:00Z",
+    author: "zengxian",
+    pr_number: "52004",
+  },
+  {
+    id: "xpu-build-9003",
+    web_url: "https://buildkite.com/vllm/intel-ci/builds/9003",
+    message: "[XPU][CI] Demo B: engine + executor + samplers",
+    commit_sha: "b2c3d4e",
+    pipeline: "intel CI",
+    branch: "main",
+    state: "passed",
+    created_at: "2026-08-12T06:20:00Z",
+    started_at: "2026-08-12T06:21:00Z",
+    finished_at: "2026-08-12T07:01:00Z",
+    author: "zengxian",
+    pr_number: "52003",
+  },
+  {
+    id: "xpu-build-9002",
+    web_url: "https://buildkite.com/vllm/intel-ci/builds/9002",
+    message: "[XPU][CI] Demo C: kernels + lora + expert parallelism",
+    commit_sha: "c3d4e5f",
+    pipeline: "intel CI",
+    branch: "feature/xpu-kernels",
+    state: "running",
+    created_at: "2026-08-11T19:00:00Z",
+    started_at: "2026-08-11T19:03:00Z",
+    finished_at: "",
+    author: "zengxian",
+    pr_number: "52002",
+  },
+  {
+    id: "xpu-build-9001",
+    web_url: "https://buildkite.com/vllm/intel-ci/builds/9001",
+    message: "[XPU][CI] Demo D: miscellaneous + runner v2",
+    commit_sha: "d4e5f6a",
+    pipeline: "intel CI",
+    branch: "feature/xpu-demo",
+    state: "passed",
+    created_at: "2026-08-11T13:20:00Z",
+    started_at: "2026-08-11T13:23:00Z",
+    finished_at: "2026-08-11T14:11:00Z",
     author: "zengxian",
     pr_number: "52001",
   },
   {
     id: "xpu-build-9000",
     web_url: "https://buildkite.com/vllm/intel-ci/builds/9000",
-    message: "[XPU][CI] Demo: all groups passed",
-    commit_sha: "def5678",
-    pipeline: "intel CI",
-    branch: "main",
-    state: "passed",
-    created_at: "2026-08-11T13:20:00Z",
-    started_at: "2026-08-11T13:23:00Z",
-    finished_at: "2026-08-11T14:11:00Z",
-    author: "zengxian",
-    pr_number: "52000",
-  },
-  {
-    id: "xpu-build-8999",
-    web_url: "https://buildkite.com/vllm/intel-ci/builds/8999",
-    message: "[XPU][CI] Demo: running multimodal",
-    commit_sha: "fedcba9",
+    message: "[XPU][CI] Demo E: distributed + multimodal",
+    commit_sha: "e5f6a7b",
     pipeline: "intel CI",
     branch: "feature/xpu-demo",
     state: "running",
@@ -71,13 +99,13 @@ const MOCK_BUILDS: MockBuild[] = [
     started_at: "2026-08-11T07:02:00Z",
     finished_at: "",
     author: "zengxian",
-    pr_number: "51999",
+    pr_number: "52000",
   },
 ];
 
 const MOCK_BUILD_DURATIONS = [
   {
-    id: "xpu-build-8999",
+    id: "xpu-build-9000",
     state: "running",
     created_at: "2026-08-11T07:00:00Z",
     started_at: "2026-08-11T07:02:00Z",
@@ -85,7 +113,7 @@ const MOCK_BUILD_DURATIONS = [
     duration_mins: 46,
   },
   {
-    id: "xpu-build-9000",
+    id: "xpu-build-9001",
     state: "passed",
     created_at: "2026-08-11T13:20:00Z",
     started_at: "2026-08-11T13:23:00Z",
@@ -93,92 +121,140 @@ const MOCK_BUILD_DURATIONS = [
     duration_mins: 48,
   },
   {
-    id: "xpu-build-9001",
+    id: "xpu-build-9002",
+    state: "running",
+    created_at: "2026-08-11T19:00:00Z",
+    started_at: "2026-08-11T19:03:00Z",
+    finished_at: null,
+    duration_mins: 75,
+  },
+  {
+    id: "xpu-build-9003",
+    state: "passed",
+    created_at: "2026-08-12T06:20:00Z",
+    started_at: "2026-08-12T06:21:00Z",
+    finished_at: "2026-08-12T07:01:00Z",
+    duration_mins: 40,
+  },
+  {
+    id: "xpu-build-9004",
     state: "failed",
-    created_at: "2026-08-12T08:05:00Z",
-    started_at: "2026-08-12T08:08:00Z",
-    finished_at: "2026-08-12T09:18:00Z",
-    duration_mins: 70,
+    created_at: "2026-08-12T10:05:00Z",
+    started_at: "2026-08-12T10:07:00Z",
+    finished_at: "2026-08-12T11:02:00Z",
+    duration_mins: 55,
   },
 ];
 
 const MOCK_JOBS_BY_BUILD_AND_GROUP: Record<string, Record<string, MockJobInfo[]>> = {
-  "xpu-build-9001": {
+  "xpu-build-9004": {
+    "Basic Correctness": [
+      {
+        name: "XPU Sleep Mode",
+        state: "passed",
+        web_url: "https://buildkite.com/vllm/intel-ci/builds/9004#basic",
+      },
+    ],
+    Benchmarks: [
+      {
+        name: "XPU Benchmarks CLI Test",
+        state: "failed",
+        web_url: "https://buildkite.com/vllm/intel-ci/builds/9004#benchmarks",
+      },
+    ],
+    Quantization: [
+      {
+        name: "XPU Quantization",
+        state: "passed",
+        web_url: "https://buildkite.com/vllm/intel-ci/builds/9004#quant",
+      },
+    ],
+  },
+  "xpu-build-9003": {
     "Engine Intel": [
       {
         name: "XPU Engine",
         state: "passed",
-        web_url: "https://buildkite.com/vllm/intel-ci/builds/9001#engine",
+        web_url: "https://buildkite.com/vllm/intel-ci/builds/9003#engine",
       },
       {
         name: "XPU Engine (1 GPU)",
-        state: "failed",
-        web_url: "https://buildkite.com/vllm/intel-ci/builds/9001#engine-1gpu",
+        state: "passed",
+        web_url: "https://buildkite.com/vllm/intel-ci/builds/9003#engine-1gpu",
       },
     ],
     "Model Executor Intel": [
       {
         name: "XPU Model Executor",
         state: "passed",
-        web_url: "https://buildkite.com/vllm/intel-ci/builds/9001#model-executor",
-      },
-    ],
-    "Models - Multimodal": [
-      {
-        name: "XPU Multi-Modal Models (Standard) 1: qwen2",
-        state: "passed",
-        web_url: "https://buildkite.com/vllm/intel-ci/builds/9001#mm-1",
-      },
-      {
-        name: "XPU Multi-Modal Processor",
-        state: "running",
-        web_url: "https://buildkite.com/vllm/intel-ci/builds/9001#mm-processor",
+        web_url: "https://buildkite.com/vllm/intel-ci/builds/9003#model-executor",
       },
     ],
     "Samplers Intel": [
       {
-        name: "XPU Samplers Test",
+        name: "XPU Samplers Test (XPU Kernel)",
         state: "passed",
-        web_url: "https://buildkite.com/vllm/intel-ci/builds/9001#samplers",
+        web_url: "https://buildkite.com/vllm/intel-ci/builds/9003#samplers",
       },
     ],
   },
-  "xpu-build-9000": {
-    "Engine Intel": [
-      {
-        name: "XPU Engine",
-        state: "passed",
-        web_url: "https://buildkite.com/vllm/intel-ci/builds/9000#engine",
-      },
-    ],
+  "xpu-build-9002": {
     "Kernels Intel": [
       {
         name: "XPU vLLM IR Tests",
-        state: "passed",
-        web_url: "https://buildkite.com/vllm/intel-ci/builds/9000#kernels",
+        state: "running",
+        web_url: "https://buildkite.com/vllm/intel-ci/builds/9002#kernels",
       },
     ],
     "LoRA Intel": [
       {
         name: "XPU LoRA Models",
         state: "passed",
-        web_url: "https://buildkite.com/vllm/intel-ci/builds/9000#lora",
+        web_url: "https://buildkite.com/vllm/intel-ci/builds/9002#lora",
+      },
+    ],
+    "Expert Parallelism": [
+      {
+        name: "XPU EPLB Algorithm",
+        state: "passed",
+        web_url: "https://buildkite.com/vllm/intel-ci/builds/9002#eplb",
       },
     ],
   },
-  "xpu-build-8999": {
-    "Models - Multimodal": [
+  "xpu-build-9001": {
+    "Miscellaneous Intel": [
       {
-        name: "XPU Multi-Modal Models (Standard) 2: qwen3 + gemma",
-        state: "running",
-        web_url: "https://buildkite.com/vllm/intel-ci/builds/8999#mm-2",
+        name: "XPU V1 Core + KV + Metrics",
+        state: "passed",
+        web_url: "https://buildkite.com/vllm/intel-ci/builds/9001#misc-core",
       },
     ],
     "Model Runner V2 Intel": [
       {
         name: "XPU Model Runner V2 Core Tests",
+        state: "passed",
+        web_url: "https://buildkite.com/vllm/intel-ci/builds/9001#mrv2",
+      },
+    ],
+  },
+  "xpu-build-9000": {
+    "Models - Distributed": [
+      {
+        name: "XPU Distributed Model Tests (2 GPUs)",
+        state: "passed",
+        web_url: "https://buildkite.com/vllm/intel-ci/builds/9000#distributed-models",
+      },
+    ],
+    "Models - Multimodal": [
+      {
+        name: "XPU Multi-Modal Models (Standard) 1: qwen2",
+        state: "passed",
+        web_url: "https://buildkite.com/vllm/intel-ci/builds/9000#mm-1",
+      },
+      {
+        name: "XPU Multi-Modal Processor",
         state: "running",
-        web_url: "https://buildkite.com/vllm/intel-ci/builds/8999#mrv2",
+        web_url: "https://buildkite.com/vllm/intel-ci/builds/9000#mm-processor",
       },
     ],
   },
@@ -214,7 +290,7 @@ function summarizeGroup(group: string, jobs: MockJobInfo[]): MockGroupSummary {
 export function getMockBuildFilters() {
   return {
     pipelines: ["intel CI", "CI", "AMD CI"],
-    branches: ["main", "feature/xpu-demo"],
+    branches: ["main", "feature/xpu-demo", "feature/xpu-kernels"],
   };
 }
 
