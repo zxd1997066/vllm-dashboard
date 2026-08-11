@@ -65,7 +65,7 @@ const MOCK_BUILDS: MockBuild[] = [
     message: "[XPU][CI] Demo C: kernels + lora + expert parallelism",
     commit_sha: "c3d4e5f",
     pipeline: "intel CI",
-    branch: "feature/xpu-kernels",
+    branch: "main",
     state: "running",
     created_at: "2026-08-11T19:00:00Z",
     started_at: "2026-08-11T19:03:00Z",
@@ -79,7 +79,7 @@ const MOCK_BUILDS: MockBuild[] = [
     message: "[XPU][CI] Demo D: miscellaneous + runner v2",
     commit_sha: "d4e5f6a",
     pipeline: "intel CI",
-    branch: "feature/xpu-demo",
+    branch: "main",
     state: "passed",
     created_at: "2026-08-11T13:20:00Z",
     started_at: "2026-08-11T13:23:00Z",
@@ -93,7 +93,7 @@ const MOCK_BUILDS: MockBuild[] = [
     message: "[XPU][CI] Demo E: distributed + multimodal",
     commit_sha: "e5f6a7b",
     pipeline: "intel CI",
-    branch: "feature/xpu-demo",
+    branch: "main",
     state: "running",
     created_at: "2026-08-11T07:00:00Z",
     started_at: "2026-08-11T07:02:00Z",
@@ -290,7 +290,7 @@ function summarizeGroup(group: string, jobs: MockJobInfo[]): MockGroupSummary {
 export function getMockBuildFilters() {
   return {
     pipelines: ["intel CI", "CI", "AMD CI"],
-    branches: ["main", "feature/xpu-demo", "feature/xpu-kernels"],
+    branches: ["main"],
   };
 }
 
