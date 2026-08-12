@@ -26,7 +26,7 @@ const SEED_DATA: [string, string[]][] = [
   ["XPU Basic Correctness", ["XPU Sleep Mode"]],
   ["XPU Benchmarks", ["XPU Benchmarks CLI Test"]],
   ["XPU Build", [":docker: Build XPU image"]],
-  ["XPU Engine", ["XPU Engine", "XPU Engine (1 GPU)", "XPU V1 e2e (2 GPUs)", "XPU V1 e2e (4 GPUs)"]],
+  ["XPU Engine", ["XPU Engine", "XPU Engine (1 GPU)", "XPU V1 e2e (2 GPUs)"]],
   ["XPU Expert Parallelism", ["XPU EPLB Algorithm"]],
   ["XPU Kernels", ["XPU vLLM IR Tests"]],
   ["XPU LoRA", [
@@ -53,7 +53,7 @@ const SEED_DATA: [string, string[]][] = [
     "XPU Multi-Modal Processor",
   ]],
   ["XPU Quantization", ["XPU Quantization"]],
-  ["XPU Samplers", ["XPU Samplers Test (XPU Kernel)"]],
+  ["XPU Samplers", ["XPU Samplers Test"]],
 ];
 
 function buildMapping(areas: { group: string; labels: string[] }[]): TestAreaMapping {
