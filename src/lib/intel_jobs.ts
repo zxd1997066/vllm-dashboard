@@ -23,36 +23,37 @@ const GITHUB_API_URL =
 // Background refresh from GitHub picks up new/renamed tests within 1 hour.
 // Format: [group, [...labels]] — labels with %N are treated as patterns.
 const SEED_DATA: [string, string[]][] = [
-  ["Basic Correctness", ["XPU Sleep Mode"]],
-  ["Benchmarks", ["XPU Benchmarks CLI Test"]],
-  ["Engine Intel", ["XPU Engine", "XPU Engine (1 GPU)", "XPU V1 e2e (2 GPUs)", "XPU V1 e2e (4 GPUs)"]],
-  ["Expert Parallelism", ["XPU EPLB Algorithm"]],
-  ["Kernels Intel", ["XPU vLLM IR Tests"]],
-  ["LoRA Intel", [
+  ["XPU Basic Correctness", ["XPU Sleep Mode"]],
+  ["XPU Benchmarks", ["XPU Benchmarks CLI Test"]],
+  ["XPU Build", [":docker: Build XPU image"]],
+  ["XPU Engine", ["XPU Engine", "XPU Engine (1 GPU)", "XPU V1 e2e (2 GPUs)", "XPU V1 e2e (4 GPUs)"]],
+  ["XPU Expert Parallelism", ["XPU EPLB Algorithm"]],
+  ["XPU Kernels", ["XPU vLLM IR Tests"]],
+  ["XPU LoRA", [
     "XPU LoRA Runtime + Utils", "XPU LoRA Fused/MoE Kernels", "XPU LoRA Punica Kernels",
     "XPU LoRA Punica FP8/XPU Ops", "XPU LoRA Models", "XPU LoRA Multimodal",
   ]],
-  ["Miscellaneous Intel", [
+  ["XPU Miscellaneous", [
     "XPU V1 Core + KV + Metrics", "XPU V1 Sample + Logits", "XPU CPU Offload",
     "XPU NixlConnector PD accuracy (4 GPUs)", "XPU Regression", "XPU Fusion Unit Tests",
     "XPU Metrics, Tracing (2 GPUs)", "XPU Async Engine, Inputs, Utils, Worker",
     "XPU Basic Models Tests (Initialization)",
   ]],
-  ["Model Executor Intel", ["XPU Model Executor"]],
-  ["Model Runner V2 Intel", [
+  ["XPU Model Executor", ["XPU Model Executor"]],
+  ["XPU Model Runner V2", [
     "XPU Model Runner V2 Core Tests", "XPU Model Runner V2 Examples",
     "XPU Model Runner V2 Distributed (2 GPUs)", "XPU Model Runner V2 Spec Decode",
   ]],
-  ["Models - Distributed", ["XPU Distributed Model Tests (2 GPUs)"]],
-  ["Models - Multimodal", [
+  ["XPU Models - Distributed", ["XPU Distributed Model Tests (2 GPUs)"]],
+  ["XPU Models - Multimodal", [
     "XPU Multi-Modal Models (Standard) 1: qwen2",
     "XPU Multi-Modal Models (Standard) 2: qwen3 + gemma",
     "XPU Multi-Modal Models (Standard) 3: llava + qwen2_vl",
     "XPU Multi-Modal Models (Standard) 4: other + whisper",
     "XPU Multi-Modal Processor",
   ]],
-  ["Quantization", ["XPU Quantization"]],
-  ["Samplers Intel", ["XPU Samplers Test (XPU Kernel)"]],
+  ["XPU Quantization", ["XPU Quantization"]],
+  ["XPU Samplers", ["XPU Samplers Test (XPU Kernel)"]],
 ];
 
 function buildMapping(areas: { group: string; labels: string[] }[]): TestAreaMapping {
